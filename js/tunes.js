@@ -1,0 +1,24 @@
+// Reward pieces, all long out of copyright. "C4+E4:q" = chord, quarter note. r = rest. Durations: w h. h q. q e. e s. s, t = triplet eighth.
+import { parse, barLen } from './music.js';
+const D = { w: 192, 'h.': 144, h: 96, 'q.': 72, q: 48, 'e.': 36, e: 24, 's.': 18, s: 12, t: 16 };
+const prel = (a, b, c, d, e) => [`r:e ${c}:s ${d}:s ${e}:s ${c}:s ${d}:s ${e}:s r:e ${c}:s ${d}:s ${e}:s ${c}:s ${d}:s ${e}:s`, `${a}:s ${b}:e. r:q ${a}:s ${b}:e. r:q`];
+const x = (s, n) => Array(n).fill(s).join(' ');
+export const TUNES = [
+  { t: 'Mary Had a Little Lamb', by: 'Traditional', k: 'C', ts: '4/4', bpm: 84, hand: 'R', R: ['E4:q D4:q C4:q D4:q', 'E4:q E4:q E4:h', 'D4:q D4:q D4:h', 'E4:q G4:q G4:h', 'E4:q D4:q C4:q D4:q', 'E4:q E4:q E4:q E4:q', 'D4:q D4:q E4:q D4:q', 'C4:w'] },
+  { t: 'Twinkle, Twinkle, Little Star', by: 'Traditional', k: 'C', ts: '4/4', bpm: 84, R: ['C4:q C4:q G4:q G4:q', 'A4:q A4:q G4:h', 'F4:q F4:q E4:q E4:q', 'D4:q D4:q C4:h', 'G4:q G4:q F4:q F4:q', 'E4:q E4:q D4:h', 'G4:q G4:q F4:q F4:q', 'E4:q E4:q D4:h', 'C4:q C4:q G4:q G4:q', 'A4:q A4:q G4:h', 'F4:q F4:q E4:q E4:q', 'D4:q D4:q C4:h'], L: ['C3:w', 'F3:h E3:h', 'D3:h C3:h', 'G2:h C3:h', 'E3:h D3:h', 'C3:h G2:h', 'E3:h D3:h', 'C3:h G2:h', 'C3:w', 'F3:h E3:h', 'D3:h C3:h', 'G2:h C3:h'] },
+  { t: 'Ode to Joy', by: 'Ludwig van Beethoven', k: 'C', ts: '4/4', bpm: 92, R: ['E4:q E4:q F4:q G4:q', 'G4:q F4:q E4:q D4:q', 'C4:q C4:q D4:q E4:q', 'E4:q. D4:e D4:h', 'E4:q E4:q F4:q G4:q', 'G4:q F4:q E4:q D4:q', 'C4:q C4:q D4:q E4:q', 'D4:q. C4:e C4:h'], L: ['C3:w', 'G2:w', 'A2:w', 'G2:w', 'C3:w', 'G2:w', 'A2:w', 'G2:h C3:h'] },
+  { t: 'When the Saints Go Marching In', by: 'Traditional', k: 'C', ts: '4/4', bpm: 100, R: ['r:q C4:q E4:q F4:q', 'G4:w', 'r:q C4:q E4:q F4:q', 'G4:w', 'r:q C4:q E4:q F4:q', 'G4:h E4:h', 'C4:h E4:h', 'D4:w'], L: ['r:w', 'C3+E3+G3:w', 'r:w', 'C3+E3+G3:w', 'r:w', 'C3+E3+G3:w', 'C3+E3+A3:w', 'B2+F3+G3:w'] },
+  { t: 'Minuet in G', by: 'Christian Petzold', k: 'G', ts: '3/4', bpm: 96, R: ['D5:q G4:e A4:e B4:e C5:e', 'D5:q G4:q G4:q', 'E5:q C5:e D5:e E5:e F#5:e', 'G5:q G4:q G4:q', 'C5:q D5:e C5:e B4:e A4:e', 'B4:q C5:e B4:e A4:e G4:e', 'F#4:q G4:e A4:e B4:e G4:e', 'A4:h.'], L: ['G3:h A3:q', 'B3:h.', 'C4:h.', 'B3:h.', 'A3:h.', 'G3:h.', 'D4:q B3:q G3:q', 'D4:q D3:e C4:e B3:e A3:e'] },
+  { t: 'Für Elise (opening)', by: 'Ludwig van Beethoven', k: 'Am', ts: '3/8', bpm: 60, R: ['r:q E5:s D#5:s', 'E5:s D#5:s E5:s B4:s D5:s C5:s', 'A4:e r:s C4:s E4:s A4:s', 'B4:e r:s E4:s G#4:s B4:s', 'C5:e r:s E4:s E5:s D#5:s', 'E5:s D#5:s E5:s B4:s D5:s C5:s', 'A4:e r:s C4:s E4:s A4:s', 'B4:e r:s E4:s C5:s B4:s', 'A4:q.'], L: ['r:q.', 'r:q.', 'A2:s E3:s A3:s r:s r:e', 'E2:s E3:s G#3:s r:s r:e', 'A2:s E3:s A3:s r:s r:e', 'r:q.', 'A2:s E3:s A3:s r:s r:e', 'E2:s E3:s G#3:s r:s r:e', 'A2:q.'] },
+  { t: 'Prelude in C (opening)', by: 'J. S. Bach', k: 'C', ts: '4/4', bpm: 60, ...(() => { const b = [['C4', 'E4', 'G4', 'C5', 'E5'], ['C4', 'D4', 'A4', 'D5', 'F5'], ['B3', 'D4', 'G4', 'D5', 'F5'], ['C4', 'E4', 'G4', 'C5', 'E5'], ['C4', 'E4', 'A4', 'E5', 'A5'], ['C4', 'D4', 'F#4', 'A4', 'D5'], ['B3', 'D4', 'G4', 'D5', 'G5'], ['B3', 'C4', 'E4', 'G4', 'C5'], ['A3', 'C4', 'E4', 'G4', 'C5'], ['D3', 'A3', 'D4', 'F#4', 'C5'], ['G3', 'B3', 'D4', 'G4', 'B4']].map(a => prel(...a)); return { R: b.map(y => y[0]), L: b.map(y => y[1]) }; })() },
+  { t: 'Gymnopédie No. 1 (opening)', by: 'Erik Satie', k: 'D', ts: '3/4', bpm: 66, R: ['r:h.', 'r:h.', 'r:h.', 'r:h.', 'r:q F#5:q A5:q', 'G5:q F#5:q C#5:q', 'B4:q C#5:q D5:q', 'A4:h.', 'F#4:h.'], L: [...Array(4).fill(['G2:q B3+D4+F#4:h', 'D2:q A3+C#4+F#4:h']).flat(), 'D2:h.'] },
+  { t: 'Moonlight Sonata (opening)', by: 'Ludwig van Beethoven', k: 'C#m', ts: '4/4', bpm: 50, R: [x('G#3:t C#4:t E4:t', 4), x('G#3:t C#4:t E4:t', 4), x('A3:t C#4:t E4:t', 2) + ' ' + x('A3:t D4:t F#4:t', 2), 'G#3:t B#3:t F#4:t G#3:t C#4:t E4:t G#3:t C#4:t D#4:t F#3:t B#3:t D#4:t', 'E3:t G#3:t C#4:t ' + x('G#3:t C#4:t E4:t', 3)], L: ['C#2+C#3:w', 'B1+B2:w', 'A1+A2:h F#1+F#2:h', 'G#1+G#2:h G#1+G#2:h', 'C#2+G#2+C#3:w'] },
+];
+export function tuneScore(T) {
+  const conv = (src) => {
+    let t = 0; if (!src) return [{ t: 0, dur: barLen(T.ts), rest: true, full: true, notes: [], beam: null, tup: null }];
+    const unit = T.ts === '3/8' ? 72 : 48, out = src.split(' ').map(tok => { const [n, d] = tok.split(':'), dur = D[d], b = Math.floor(t / unit) * unit, e = { t, dur, rest: n === 'r', notes: n === 'r' ? [] : n.split('+').map(parse), beam: dur < 48 ? b : null, tup: d === 't' ? { id: b, n: 3, m: 2 } : null, full: n === 'r' && dur === barLen(T.ts) }; t += dur; return e; });
+    for (const e of out) if (e.beam != null && (e.rest || out.filter(q => q.beam === e.beam && !q.rest).length < 2)) e.beam = null; return out;
+  };
+  return { clefs: ['treble', 'bass'], staves: T.L ? [0, 1] : [0], bpm: T.bpm, key: T.k, ts: T.ts, bars: T.R.map((r, i) => ({ ts: T.ts, key: T.k, hands: [conv(r), conv(T.L?.[i])] })) };
+}
